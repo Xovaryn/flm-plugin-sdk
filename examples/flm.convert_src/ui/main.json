@@ -1,0 +1,19 @@
+{
+  "type": "page",
+  "title": { "text": "音频转换" },
+  "children": [
+    { "type": "title", "text": "音频转换 / 音轨提取", "desc": "{desc}" },
+
+    { "type": "when", "key": "codec", "eq": "1",
+      "children": [
+        { "type": "button", "text": "选择音频文件…", "primary": true, "h": 46, "action": "pick.audio" },
+        { "type": "button", "text": "提取视频音轨…", "h": 46, "top": 10, "action": "pick.video" },
+        { "type": "note", "text": "{note}" }
+      ],
+      "else": [
+        { "type": "note", "text": "{needCodec}" },
+        { "type": "button", "text": "重新检测", "h": 42, "top": 12, "action": "refresh" }
+      ]
+    }
+  ]
+}

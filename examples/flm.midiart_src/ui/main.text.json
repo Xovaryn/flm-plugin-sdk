@@ -1,0 +1,131 @@
+{
+  "type": "page",
+  "title": {
+    "text": "艺术字"
+  },
+  "children": [
+    {
+      "type": "title",
+      "text": "艺术字",
+      "desc": "打一行字，按字体笔画铺成钢琴卷帘"
+    },
+    {
+      "type": "input",
+      "id": "txt",
+      "label": "文字",
+      "value": "",
+      "hint": "一行文字；字数越多，笔画越细",
+      "button": "生成 MIDI",
+      "action": "text.gen",
+      "top": 10
+    },
+    {
+      "type": "row",
+      "label": "上次生成",
+      "value": "{lastText}"
+    },
+    {
+      "type": "divider",
+      "top": 14
+    },
+    {
+      "type": "label",
+      "text": "字体"
+    },
+    {
+      "type": "row",
+      "label": "当前字体",
+      "value": "{fontName}"
+    },
+    {
+      "type": "presets",
+      "source": "fonts",
+      "action": "font.use",
+      "top": 6
+    },
+    {
+      "type": "picker",
+      "text": "导入字体",
+      "title": "导入字体",
+      "ext": [
+        "ttf",
+        "ttc",
+        "otf"
+      ],
+      "action": "font.use",
+      "flat": true,
+      "top": 4
+    },
+    {
+      "type": "divider",
+      "top": 14
+    },
+    {
+      "type": "label",
+      "text": "音符"
+    },
+    {
+      "type": "card",
+      "top": 6,
+      "children": [
+        {
+          "type": "slider",
+          "id": "span",
+          "label": "音域",
+          "min": 12,
+          "max": 116,
+          "value": "{span}",
+          "unit": "半音",
+          "action": "set.span",
+          "top": 4
+        },
+        {
+          "type": "note",
+          "text": "{rangeTxt}"
+        },
+        {
+          "type": "slider",
+          "id": "alpha",
+          "label": "力度上限",
+          "min": 0,
+          "max": 100,
+          "value": "{alpha}",
+          "unit": "%",
+          "action": "set.alpha",
+          "top": 4
+        },
+        {
+          "type": "note",
+          "text": "越黑越轻：纯黑是力度 10，越浅越响，纯白不出音符。"
+        },
+        {
+          "type": "note",
+          "text": "上面的「力度上限」：0% 保留原样，100% 把最响的音符也压到 10。"
+        },
+        {
+          "type": "note",
+          "text": "每列 = 1/16 音符，16 列 = 1 小节（4/4）；图案越宽，整段越长。"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "label": "导出目录",
+      "value": "{outDirText}",
+      "top": 10
+    },
+    {
+      "type": "button",
+      "id": "imp",
+      "text": "导入到当前工程",
+      "h": 44,
+      "top": 10,
+      "action": "import.confirm"
+    },
+    {
+      "type": "note",
+      "text": "{status}",
+      "top": 10
+    }
+  ]
+}

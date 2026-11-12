@@ -1,0 +1,21 @@
+{
+  "id": "flm.codec",
+  "name": "转码引擎",
+  "version": "1.0.0",
+  "api": 1,
+  "runtime": "dex",
+  "entry": "com.flm.codec.Main",
+  "dex": "classes.dex",
+  "autostart": false,
+  "desc": "前置插件：自带 ffmpeg 引擎，无界面。给其它插件提供 engine.* 转码能力（音频转换 / 视频提音轨）。",
+  "ops": [
+    "ping",
+    "engine.info",
+    "engine.begin",
+    "engine.poll",
+    "engine.cancel",
+    "engine.run",
+    "engine.selftest"
+  ],
+  "flm": "5.0.3"
+}

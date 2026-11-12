@@ -1,0 +1,51 @@
+{
+  "id": "flm.midiart",
+  "name": "MIDI 艺术",
+  "version": "1.0.0",
+  "api": 1,
+  "runtime": "dex",
+  "entry": "com.flm.midiart.Main",
+  "dex": "classes.dex",
+  "autostart": false,
+  "desc": "把文字或图片转成钢琴卷帘上的音符图案，导出标准 MIDI，可直接拖进工程。",
+  "ui": [
+    {
+      "page": "main",
+      "title": "MIDI 艺术",
+      "data": true,
+      "subs": [
+        {
+          "page": "main.text",
+          "title": "艺术字"
+        },
+        {
+          "page": "main.image",
+          "title": "艺术画"
+        }
+      ]
+    }
+  ],
+  "ops": [
+    {
+      "name": "text.gen",
+      "desc": "按文字生成 MIDI",
+      "args": [
+        {
+          "name": "text",
+          "type": "string",
+          "desc": "要生成的字",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "img.gen",
+      "desc": "按已选图片生成 MIDI"
+    },
+    {
+      "name": "import.confirm",
+      "desc": "把上次生成的图案导入当前工程"
+    }
+  ],
+  "flm": "5.0.3"
+}

@@ -1,0 +1,444 @@
+{
+ "type": "page",
+ "title": {
+  "text": "人声分离"
+ },
+ "pollMs": 100,
+ "children": [
+  {
+   "type": "title",
+   "text": "分离",
+   "desc": "选一段音频，分成人声和伴奏"
+  },
+  {
+   "type": "card",
+   "top": 12,
+   "children": [
+    {
+     "type": "row",
+     "label": "音频",
+     "value": "{fileName}"
+    },
+    {
+     "type": "button",
+     "text": "{pickLabel}",
+     "h": 40,
+     "top": 8,
+     "action": "pick"
+    }
+   ]
+  },
+  {
+   "type": "card",
+   "top": 10,
+   "children": [
+    {
+     "type": "row",
+     "label": "档位",
+     "value": "{tierName} · {tierHint}"
+    },
+    {
+     "type": "chips",
+     "top": 8,
+     "value": "{tierKey}",
+     "action": "tier.pick",
+     "items": [
+      [
+       "fast",
+       "快速"
+      ],
+      [
+       "mid",
+       "均衡"
+      ],
+      [
+       "fine",
+       "精细"
+      ]
+     ]
+    },
+    {
+     "type": "divider",
+     "top": 10
+    },
+    {
+     "type": "row",
+     "label": "人声回收",
+     "value": "{gammaTxt}"
+    },
+    {
+     "type": "slider",
+     "top": 6,
+     "min": 50,
+     "max": 100,
+     "value": "{gammaVal100}",
+     "action": "gamma.set"
+    },
+    {
+     "type": "note",
+     "text": "越小，伴奏越干净；人声可能带进一点伴奏",
+     "size": 11,
+     "color": "#8A8A94",
+     "top": 6
+    },
+    {
+     "type": "when",
+     "key": "gammaOn",
+     "eq": "1",
+     "children": [
+      {
+       "type": "button",
+       "text": "恢复跟随档位",
+       "h": 32,
+       "top": 6,
+       "action": "gamma.reset"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "when",
+   "key": "state",
+   "eq": "run",
+   "children": [
+    {
+     "type": "note",
+     "text": "{stage} · {progTxt}",
+     "size": 12,
+     "top": 14
+    },
+    {
+     "type": "canvas",
+     "h": 12,
+     "top": 6,
+     "ops": [
+      {
+       "t": "rect",
+       "x": 0,
+       "y": 0,
+       "w": "100%",
+       "h": 10,
+       "r": 5,
+       "fill": "#2A2D33"
+      },
+      {
+       "t": "rect",
+       "x": 0,
+       "y": 0,
+       "w": "{progW}",
+       "h": 10,
+       "r": 5,
+       "fill": "#5B8DEF"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": "分离时别退出 FLM，可以切到别的页面",
+     "size": 11,
+     "color": "#8A8A94",
+     "top": 8
+    },
+    {
+     "type": "when",
+     "key": "canceling",
+     "eq": "1",
+     "children": [
+      {
+       "type": "note",
+       "text": "正在取消，当前这段算完就停…",
+       "size": 11,
+       "color": "#C9A227",
+       "top": 8
+      }
+     ]
+    },
+    {
+     "type": "when",
+     "key": "canceling",
+     "eq": "0",
+     "children": [
+      {
+       "type": "button",
+       "text": "取消分离",
+       "h": 34,
+       "top": 10,
+       "action": "cancel"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "when",
+   "key": "state",
+   "eq": "done",
+   "children": [
+    {
+     "type": "when",
+     "key": "stale",
+     "eq": "1",
+     "children": [
+      {
+       "type": "note",
+       "text": "人声回收改过了，这是按旧值算的结果",
+       "size": 11,
+       "color": "#C9A227",
+       "top": 0
+      },
+      {
+       "type": "button",
+       "text": "按新设定重新分离",
+       "h": 40,
+       "primary": true,
+       "top": 6,
+       "action": "sep"
+      },
+      {
+       "type": "divider",
+       "top": 10
+      }
+     ]
+    },
+    {
+     "type": "row",
+     "label": "已保存到",
+     "value": "{saveDir}"
+    },
+    {
+     "type": "canvas",
+     "id": "listen",
+     "h": 150,
+     "top": 10,
+     "ops": [
+      {
+       "t": "rect",
+       "x": 10,
+       "y": "{aCoverY}",
+       "w": 40,
+       "h": 40,
+       "r": 10,
+       "fill": "{phC}"
+      },
+      {
+       "t": "image",
+       "src": "{cover}",
+       "x": 10,
+       "y": "{aCoverY}",
+       "w": 40,
+       "h": 40,
+       "r": 10,
+       "cover": true
+      },
+      {
+       "t": "text",
+       "x": "{textX}",
+       "y": "{aNameY}",
+       "s": "{aTitle}",
+       "size": 13,
+       "fill": "#E9EAF0",
+       "bold": true
+      },
+      {
+       "t": "text",
+       "x": "{textX}",
+       "y": "{aSubY}",
+       "s": "{aSub}",
+       "size": 11,
+       "fill": "#8A8A94"
+      },
+      {
+       "t": "rect",
+       "x": 10,
+       "y": "{aWaveY}",
+       "w": "94%",
+       "h": "{aWaveH}",
+       "r": 8,
+       "fill": "#14161A"
+      },
+      {
+       "t": "wave",
+       "x": 10,
+       "y": "{aWaveY}",
+       "w": "94%",
+       "h": "{aWaveH}",
+       "src": "{outV}",
+       "p": "{progV}",
+       "from": "{aFrom}",
+       "to": "{aTo}",
+       "action": "seek.vocal"
+      },
+      {
+       "t": "rect",
+       "x": 10,
+       "y": "{bCoverY}",
+       "w": 40,
+       "h": 40,
+       "r": 10,
+       "fill": "{phC}"
+      },
+      {
+       "t": "image",
+       "src": "{cover}",
+       "x": 10,
+       "y": "{bCoverY}",
+       "w": 40,
+       "h": 40,
+       "r": 10,
+       "cover": true
+      },
+      {
+       "t": "text",
+       "x": "{textX}",
+       "y": "{bNameY}",
+       "s": "{bTitle}",
+       "size": 13,
+       "fill": "#E9EAF0",
+       "bold": true
+      },
+      {
+       "t": "text",
+       "x": "{textX}",
+       "y": "{bSubY}",
+       "s": "{bSub}",
+       "size": 11,
+       "fill": "#8A8A94"
+      },
+      {
+       "t": "rect",
+       "x": 10,
+       "y": "{bWaveY}",
+       "w": "94%",
+       "h": "{bWaveH}",
+       "r": 8,
+       "fill": "#14161A"
+      },
+      {
+       "t": "wave",
+       "x": 10,
+       "y": "{bWaveY}",
+       "w": "94%",
+       "h": "{bWaveH}",
+       "src": "{outI}",
+       "p": "{progI}",
+       "from": "{bFrom}",
+       "to": "{bTo}",
+       "action": "seek.instr"
+      },
+      {
+       "t": "text",
+       "x": 10,
+       "y": "{hintY}",
+       "s": "点一行试听 · 拖动波形可以跳转",
+       "size": 11,
+       "fill": "{hintC}"
+      },
+      {
+       "t": "rect",
+       "x": 0,
+       "y": "{aRowY}",
+       "w": "100%",
+       "h": "{aRowH}",
+       "fill": "#00000000",
+       "action": "row.vocal"
+      },
+      {
+       "t": "rect",
+       "x": 0,
+       "y": "{bRowY}",
+       "w": "100%",
+       "h": "{bRowH}",
+       "fill": "#00000000",
+       "action": "row.instr"
+      }
+     ]
+    },
+    {
+     "type": "when",
+     "key": "probeOk",
+     "eq": "1",
+     "children": [
+      {
+       "type": "button",
+       "text": "导入到当前工程",
+       "h": 44,
+       "primary": true,
+       "top": 10,
+       "action": "import"
+      }
+     ]
+    },
+    {
+     "type": "when",
+     "key": "probeOk",
+     "eq": "0",
+     "children": [
+      {
+       "type": "note",
+       "text": "这台设备没开导入开关，分离和试听照常能用。",
+       "top": 10
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "text": "再分离一个",
+     "h": 34,
+     "top": 8,
+     "action": "reset"
+    }
+   ]
+  },
+  {
+   "type": "when",
+   "key": "state",
+   "eq": "fail",
+   "children": [
+    {
+     "type": "note",
+     "text": "{errText}",
+     "size": 12,
+     "color": "#E06C6C",
+     "top": 14
+    },
+    {
+     "type": "button",
+     "text": "重试",
+     "h": 36,
+     "top": 8,
+     "action": "reset"
+    }
+   ]
+  },
+  {
+   "type": "when",
+   "key": "state",
+   "eq": "ready",
+   "children": [
+    {
+     "type": "button",
+     "text": "开始分离",
+     "h": 46,
+     "primary": true,
+     "top": 14,
+     "action": "sep"
+    }
+   ]
+  },
+  {
+   "type": "when",
+   "key": "modelOk",
+   "eq": "0",
+   "children": [
+    {
+     "type": "note",
+     "text": "分离包还没下好，去「下载」页拿一下",
+     "size": 11,
+     "color": "#C9A227",
+     "top": 10
+    }
+   ]
+  }
+ ]
+}

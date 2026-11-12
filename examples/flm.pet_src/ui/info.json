@@ -1,0 +1,22 @@
+{
+  "type": "page",
+  "title": { "text": "桌宠描述" },
+  "children": [
+    { "type": "title", "text": "{infoName}", "desc": "作者：{infoAuthor}" },
+
+    { "type": "label", "text": "动画" },
+    { "type": "card", "children": [
+      { "type": "row", "label": "来源", "value": "{infoOrigin}" },
+      { "type": "row", "label": "帧数", "value": "{infoPlay}" },
+      { "type": "row", "label": "循环", "value": "{infoLoop}" },
+      { "type": "row", "label": "同步", "value": "{infoMode}" },
+      { "type": "row", "label": "循环方式", "value": "{infoLoopMode}" }
+    ]},
+
+    { "type": "label", "text": "拖动 / 挣脱" },
+    { "type": "card", "children": [
+      { "type": "row", "label": "拖动", "value": "{infoDrag}" },
+      { "type": "row", "label": "挣脱", "value": "{infoEscape}" }
+    ]}
+  ]
+}

@@ -1,0 +1,8 @@
+# 构建产物 / 私钥 / 本地产物不进库
+*.dex
+*.class
+*.7z
+*.apk
+*.so
+__pycache__/
+.DS_Store

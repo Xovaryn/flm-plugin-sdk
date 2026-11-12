@@ -1,0 +1,33 @@
+{
+  "id": "flm.convert",
+  "name": "音频转换",
+  "version": "1.0.0",
+  "api": 1,
+  "runtime": "dex",
+  "entry": "com.flm.convert.Main",
+  "dex": "classes.dex",
+  "autostart": false,
+  "desc": "选音频或视频，转成 MP3/WAV/FLAC/OGG/OPUS/M4A，或从视频里提取音轨。移植自汉化版 4.0.0（底包 4.10.19）。需要前置插件 flm.codec。",
+  "ui": [
+    {
+      "page": "main",
+      "title": "音频转换",
+      "data": true
+    }
+  ],
+  "ops": [
+    "data",
+    "engine",
+    "formats",
+    "dirs",
+    "set.fmt",
+    "set.outdir",
+    "pick.audio",
+    "pick.video",
+    "selftest",
+    "refresh",
+    "close",
+    "ping"
+  ],
+  "flm": "5.0.3"
+}

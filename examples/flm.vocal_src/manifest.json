@@ -1,0 +1,35 @@
+{
+  "id": "flm.vocal",
+  "name": "人声分离",
+  "version": "1.0.0",
+  "api": 1,
+  "runtime": "dex",
+  "entry": "com.flm.vocal.Main",
+  "dex": "classes.dex",
+  "autostart": false,
+  "desc": "把一首歌拆成人声和伴奏，结果存到 FLM 文件目录，可直接导入当前工程。",
+  "ui": [
+    {
+      "page": "main",
+      "title": "人声分离",
+      "data": true,
+      "subs": [
+        {
+          "page": "main.grab",
+          "title": "分离"
+        },
+        {
+          "page": "main.models",
+          "title": "下载"
+        }
+      ]
+    }
+  ],
+  "ops": [
+    {
+      "name": "selfcheck",
+      "desc": "内核与路径自检"
+    }
+  ],
+  "flm": "5.0.3"
+}

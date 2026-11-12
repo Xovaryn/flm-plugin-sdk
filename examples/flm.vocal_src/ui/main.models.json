@@ -1,0 +1,226 @@
+{
+ "type": "page",
+ "title": {
+  "text": "下载"
+ },
+ "pollMs": 600,
+ "children": [
+  {
+   "type": "note",
+   "text": "分离包 34 MB，放在插件目录，不进工程。",
+   "size": 11,
+   "color": "#8A8A94"
+  },
+  {
+   "type": "note",
+   "size": 11,
+   "color": "#8A8A94",
+   "top": 6,
+   "text": "这一页只管下载；档位在「分离」页切，三档共用一份。"
+  },
+  {
+   "type": "card",
+   "top": 10,
+   "children": [
+    {
+     "type": "row",
+     "label": "{tfastName}",
+     "value": "{tfastState}"
+    },
+    {
+     "type": "note",
+     "text": "{tfastHint}",
+     "size": 11,
+     "color": "#8A8A94",
+     "top": 2
+    },
+    {
+     "type": "when",
+     "key": "tfastDl",
+     "eq": "1",
+     "children": [
+      {
+       "type": "canvas",
+       "h": 12,
+       "top": 6,
+       "ops": [
+        {
+         "t": "rect",
+         "x": 0,
+         "y": 0,
+         "w": "100%",
+         "h": 10,
+         "r": 5,
+         "fill": "#2A2D33"
+        },
+        {
+         "t": "rect",
+         "x": 0,
+         "y": 0,
+         "w": "{tfastProg}",
+         "h": 10,
+         "r": 5,
+         "fill": "#5B8DEF"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "when",
+     "key": "tfastInst",
+     "eq": "0",
+     "children": [
+      {
+       "type": "button",
+       "text": "下载",
+       "h": 34,
+       "top": 8,
+       "action": "dl.fast"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "card",
+   "top": 10,
+   "children": [
+    {
+     "type": "row",
+     "label": "{tmidName}",
+     "value": "{tmidState}"
+    },
+    {
+     "type": "note",
+     "text": "{tmidHint}",
+     "size": 11,
+     "color": "#8A8A94",
+     "top": 2
+    },
+    {
+     "type": "when",
+     "key": "tmidDl",
+     "eq": "1",
+     "children": [
+      {
+       "type": "canvas",
+       "h": 12,
+       "top": 6,
+       "ops": [
+        {
+         "t": "rect",
+         "x": 0,
+         "y": 0,
+         "w": "100%",
+         "h": 10,
+         "r": 5,
+         "fill": "#2A2D33"
+        },
+        {
+         "t": "rect",
+         "x": 0,
+         "y": 0,
+         "w": "{tmidProg}",
+         "h": 10,
+         "r": 5,
+         "fill": "#5B8DEF"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "when",
+     "key": "tmidInst",
+     "eq": "0",
+     "children": [
+      {
+       "type": "button",
+       "text": "下载",
+       "h": 34,
+       "top": 8,
+       "action": "dl.mid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "card",
+   "top": 10,
+   "children": [
+    {
+     "type": "row",
+     "label": "{tfineName}",
+     "value": "{tfineState}"
+    },
+    {
+     "type": "note",
+     "text": "{tfineHint}",
+     "size": 11,
+     "color": "#8A8A94",
+     "top": 2
+    },
+    {
+     "type": "when",
+     "key": "tfineDl",
+     "eq": "1",
+     "children": [
+      {
+       "type": "canvas",
+       "h": 12,
+       "top": 6,
+       "ops": [
+        {
+         "t": "rect",
+         "x": 0,
+         "y": 0,
+         "w": "100%",
+         "h": 10,
+         "r": 5,
+         "fill": "#2A2D33"
+        },
+        {
+         "t": "rect",
+         "x": 0,
+         "y": 0,
+         "w": "{tfineProg}",
+         "h": 10,
+         "r": 5,
+         "fill": "#5B8DEF"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "when",
+     "key": "tfineInst",
+     "eq": "0",
+     "children": [
+      {
+       "type": "button",
+       "text": "下载",
+       "h": 34,
+       "top": 8,
+       "action": "dl.fine"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "note",
+   "text": "{dlErr}",
+   "size": 11,
+   "color": "#E06C6C",
+   "top": 8
+  },
+  {
+   "type": "row",
+   "label": "保存位置",
+   "value": "{modelDir}"
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+  "type": "page",
+  "title": {
+    "text": "艺术画"
+  },
+  "children": [
+    {
+      "type": "title",
+      "text": "艺术画",
+      "desc": "取一张图，按明暗铺成钢琴卷帘"
+    },
+    {
+      "type": "picker",
+      "text": "选择图片",
+      "title": "选择图片",
+      "ext": [
+        "png",
+        "jpg",
+        "jpeg",
+        "webp",
+        "bmp"
+      ],
+      "action": "img.pick",
+      "flat": true,
+      "top": 10
+    },
+    {
+      "type": "row",
+      "label": "当前图片",
+      "value": "{imgName}"
+    },
+    {
+      "type": "divider",
+      "top": 14
+    },
+    {
+      "type": "label",
+      "text": "音符"
+    },
+    {
+      "type": "card",
+      "top": 6,
+      "children": [
+        {
+          "type": "slider",
+          "id": "span",
+          "label": "音域",
+          "min": 12,
+          "max": 116,
+          "value": "{span}",
+          "unit": "半音",
+          "action": "set.span",
+          "top": 4
+        },
+        {
+          "type": "note",
+          "text": "{rangeTxt}"
+        },
+        {
+          "type": "slider",
+          "id": "alpha",
+          "label": "力度上限",
+          "min": 0,
+          "max": 100,
+          "value": "{alpha}",
+          "unit": "%",
+          "action": "set.alpha",
+          "top": 4
+        },
+        {
+          "type": "note",
+          "text": "越黑越轻：纯黑是力度 10，越浅越响，纯白与透明不出音符。"
+        },
+        {
+          "type": "note",
+          "text": "上面的「力度上限」：0% 保留原样，100% 把最响的音符也压到 10。"
+        },
+        {
+          "type": "note",
+          "text": "每列 = 1/16 音符，16 列 = 1 小节（4/4）；图案越宽，整段越长。"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "id": "gen",
+      "text": "生成 MIDI",
+      "primary": true,
+      "h": 48,
+      "top": 14,
+      "action": "img.gen"
+    },
+    {
+      "type": "row",
+      "label": "导出目录",
+      "value": "{outDirImage}",
+      "top": 10
+    },
+    {
+      "type": "button",
+      "id": "imp",
+      "text": "导入到当前工程",
+      "h": 44,
+      "top": 10,
+      "action": "import.confirm"
+    },
+    {
+      "type": "note",
+      "text": "{status}",
+      "top": 10
+    }
+  ]
+}

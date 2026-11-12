@@ -1,0 +1,24 @@
+{
+  "type": "page",
+  "title": {
+    "text": "所有帧"
+  },
+  "children": [
+    {
+      "type": "title",
+      "text": "所有帧",
+      "desc": "{packName} · {framesN} 帧（待机/动画/拖动/挣脱）"
+    },
+    {
+      "type": "gallery",
+      "source": "frames",
+      "cols": 3,
+      "itemH": 132,
+      "top": 6
+    },
+    {
+      "type": "note",
+      "text": "同名包覆盖"
+    }
+  ]
+}

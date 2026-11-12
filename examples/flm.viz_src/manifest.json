@@ -1,0 +1,36 @@
+{
+  "id": "flm.viz",
+  "name": "音频可视化",
+  "version": "1.0.0",
+  "api": 1,
+  "runtime": "dex",
+  "entry": "com.flm.viz.Main",
+  "dex": "classes.dex",
+  "autostart": true,
+  "desc": "主输出实时光谱叠加在界面底部：1024 点 FFT、30 Hz – 16 kHz 对数分频、25 Hz 刷新；频段数 / 柱高 / 不透明度 / 节拍脉冲 / 圆角 / 配色均可调。",
+  "backend": {
+    "file": "backend/engine.js"
+  },
+  "ui": [
+    {
+      "page": "main",
+      "title": "音频可视化",
+      "data": true
+    }
+  ],
+  "ops": [
+    "data",
+    "boot",
+    "viz.toggle",
+    "viz.setBars",
+    "viz.setPulse",
+    "viz.setColor",
+    "viz.setAlpha",
+    "viz.setHeight",
+    "viz.setRound",
+    "viz.setColorKey",
+    "viz.status",
+    "viz.selftest"
+  ],
+  "flm": "5.0.3"
+}
