@@ -1,0 +1,40 @@
+{
+  "type": "page",
+  "title": { "text": "桌宠" },
+  "children": [
+    { "type": "card", "children": [
+      { "type": "slider", "label": "数量", "min": 1, "max": 8, "value": "{countVal}", "unit": "只", "action": "pet.setCount", "liveAction": "pet.setCountLive" },
+      { "type": "slider", "label": "大小", "min": 120, "max": 700, "value": "{sizeVal}", "unit": "px", "action": "pet.setSize", "liveAction": "pet.setSizeLive" },
+      { "type": "toggle", "label": "显示", "value": "{shownOn}", "action": "pet.setShown" }
+    ]},
+
+    { "type": "when", "key": "hasClips", "eq": "1", "children": [
+      { "type": "label", "text": "动画" },
+      { "type": "chips", "items": [["stepping","踏步"], ["jumping","跳跃"], ["zombie","僵尸"], ["waving","挥手"], ["hula","呼啦圈"], ["windmill","风车"], ["zitabata","摇摆"], ["dervish","旋转"], ["held","被拎起"]], "value": "{clipNow}", "action": "pet.useClip", "top": 4 }
+    ]},
+
+    { "type": "gallery", "source": "pets", "cols": 3, "itemH": 132, "action": "pet.usePack", "longAction": "pet.petMenu", "top": 10 },
+    { "type": "picker", "text": "导入", "action": "pet.importPack", "ext": ["zip"], "start": "/sdcard/Download", "h": 40, "primary": true, "top": 8 },
+
+    { "type": "card", "top": 10, "children": [
+      { "type": "toggle", "label": "跟随 BPM", "value": "{autoBpmOn}", "action": "pet.setAutoBpm" }
+    ]},
+
+    { "type": "when", "key": "isAutoBpm", "eq": "1", "children": [
+      { "type": "card", "children": [
+        { "type": "row", "label": "工程 BPM", "value": "{flmBpmTxt}" },
+        { "type": "slider", "label": "倍率", "min": 0, "max": 4, "value": "{mulStep}", "labelList": ["÷4", "÷2", "×1", "×2", "×4"], "action": "pet.setBpmMul" }
+      ]}
+    ], "else": [
+      { "type": "card", "children": [
+        { "type": "slider", "label": "手动", "min": 20, "max": 300, "value": "{bpmVal}", "unit": "BPM", "action": "pet.setManualBpm" }
+      ]}
+    ]},
+
+    { "type": "card", "top": 10, "children": [
+      { "type": "toggle", "label": "跟随播放", "value": "{autoPlayOn}", "action": "pet.setAutoPlay" }
+    ]},
+
+    { "type": "link", "text": "查看桌宠的制作", "action": "doc", "top": 14, "size": 11 }
+  ]
+}

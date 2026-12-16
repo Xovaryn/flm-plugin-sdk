@@ -1,0 +1,28 @@
+{
+  "id": "flm.splash",
+  "name": "启动页工坊",
+  "version": "1.0.0",
+  "api": 1,
+  "runtime": "dex",
+  "entry": "com.flm.splash.Main",
+  "dex": "classes.dex",
+  "autostart": false,
+  "desc": "自定义 FLM 启动页：导入一个 json 或 zip/rar/7z（可带图片、GIF、视频），替换默认启动动画。",
+  "ui": [
+    {
+      "page": "main",
+      "title": "启动页工坊"
+    }
+  ],
+  "ops": [
+    {
+      "name": "import",
+      "desc": "选一个启动页文件（json / zip / rar / 7z）导入"
+    },
+    {
+      "name": "reset",
+      "desc": "恢复默认启动页"
+    }
+  ],
+  "flm": "5.0.5"
+}

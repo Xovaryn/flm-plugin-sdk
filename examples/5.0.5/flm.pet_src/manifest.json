@@ -1,0 +1,62 @@
+{
+  "id": "flm.pet",
+  "name": "桌宠",
+  "version": "1.0.3",
+  "api": 1,
+  "runtime": "dex",
+  "entry": "com.flm.pet.Main",
+  "dex": "classes.dex",
+  "autostart": true,
+  "desc": "跟随工程 BPM 的桌宠，最多 8 只，支持多套动画。",
+  "backend": {
+    "file": "backend/transport.js"
+  },
+  "ui": [
+    {
+      "page": "main",
+      "title": "桌宠",
+      "data": true
+    }
+  ],
+  "ops": [
+    "data",
+    "boot",
+    "ping",
+    "pet.state",
+    "pet.show",
+    "pet.hide",
+    "pet.toggle",
+    "pet.setSize",
+    "pet.setSizeLive",
+    "pet.useClip",
+    "pet.setCountLive",
+    "pet.setCount",
+    "pet.setMode",
+    "pet.setManualBpm",
+    "pet.setBpmMul",
+    "pet.toggleFollow",
+    "pet.setFollow",
+    "pet.setOffset",
+    "pet.usePack",
+    "pet.delPack",
+    "pet.importPack",
+    "pet.petMenu",
+    "pet.packInfo",
+    "pet.frames",
+    "pet.exportPack",
+    "pet.scanPacks",
+    "pet.migrate",
+    "pet.saveExpr",
+    "pet.clearExpr",
+    "pet.checkExpr",
+    "pet.beatmap",
+    "pet.reload",
+    "pet.selftest",
+    "dev",
+    "pet.setShown",
+    "pet.setAutoBpm",
+    "pet.setAutoPlay",
+    "pet.transport"
+  ],
+  "flm": "5.0.5"
+}

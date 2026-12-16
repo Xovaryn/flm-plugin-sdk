@@ -1,0 +1,42 @@
+{
+  "type": "page",
+  "children": [
+    {
+      "type": "note",
+      "text": "预览框：默认播的是原生启动动画；导入后立刻换成你的（真机下次启动生效）。",
+      "size": 11
+    },
+    {
+      "type": "splashPreview",
+      "top": 8
+    },
+    {
+      "type": "button",
+      "text": "导入启动页文件（json / zip / rar / 7z）",
+      "primary": true,
+      "h": 50,
+      "top": 12,
+      "action": "import"
+    },
+    {
+      "type": "button",
+      "text": "恢复默认启动页",
+      "h": 42,
+      "top": 8,
+      "action": "reset"
+    },
+    {
+      "type": "note",
+      "text": "带图片 / GIF / 视频请打成压缩包（zip / rar / 7z），包内放 main.json 和附件（如 assets/）。\n带视频的启动页：video 指令=背景层铺满全屏，其余指令画在它上面。\n动画时长：main.json 里写 \"duration\": 3000（毫秒，800~15000；不写=跟随加载）——写多少至少播多久，FLM 加载完也把动画播完。",
+      "size": 11,
+      "top": 12
+    },
+    {
+      "type": "link",
+      "text": "查看自定义文档",
+      "action": "doc",
+      "top": 14,
+      "size": 11
+    }
+  ]
+}
